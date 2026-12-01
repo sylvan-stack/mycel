@@ -103,14 +103,35 @@ def _manifest(program):
     return result
 
 
+# Mycel's installed places (ARC-5.5, ARC-5.12 to ARC-5.16). Every installed
+# path and guard is built from these functions; nothing is installed in
+# ~/.local, ~/Applications, ~/Builds/registries or Application Support.
+def arbol_home(home: Path | None = None) -> Path:
+    return (Path.home() if home is None else home).resolve() / '.arbol'
+
+
 def default_registry(home: Path | None = None) -> Path:
-    return (Path.home() if home is None else home).resolve() / 'Builds/registries/mycel'
+    """The installed registry: Build records and their programs."""
+    return arbol_home(home) / 'builds/mycel'
 
 
-def payload_directory(root: Path, number: str, *, home: Path | None = None) -> Path:
-    home = (Path.home() if home is None else home).resolve()
-    if root == default_registry(home):
-        return home / '.local/lib/sylvan-stack/mycel/stable' / number
+def tools_directory(home: Path | None = None) -> Path:
+    """Installed tool support: launcher bundles with their pinned runtime."""
+    return arbol_home(home) / 'tools/mycel'
+
+
+def command_directory(home: Path | None = None) -> Path:
+    """The folder on the owner's PATH holding the `mycel` command."""
+    return arbol_home(home) / 'bin'
+
+
+def state_directory(home: Path | None = None) -> Path:
+    """Mycel's private tool state, formerly in Application Support."""
+    return arbol_home(home) / 'state/mycel'
+
+
+def payload_directory(root: Path, number: str) -> Path:
+    """An installed Build's program lives in its own number folder."""
     return root / number
 
 
