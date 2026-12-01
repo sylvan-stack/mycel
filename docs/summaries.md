@@ -29,7 +29,7 @@ place of `example-repo`.
 ```sh
 maintenance_plist=$(mktemp -t mycel-maintenance)
 python3 scripts/render_maintenance_launch_agent.py \
-  --launcher "$HOME/.local/bin/mycel" --repo example-repo > "$maintenance_plist"
+  --launcher "$HOME/.arbol/bin/mycel" --repo example-repo > "$maintenance_plist"
 plutil -lint "$maintenance_plist"
 maintenance_label=$(plutil -extract Label raw -o - "$maintenance_plist")
 maintenance_destination="$HOME/Library/LaunchAgents/$maintenance_label.plist"

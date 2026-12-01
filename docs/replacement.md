@@ -56,13 +56,13 @@ Check the actual working record, its complete required results and immutable
 manifests. Retain their file digests in the operator record. Later development
 changes do not change or inherit that installed Build's qualification.
 
-The command is `~/.local/bin/mycel`, pointing into the independently verified
-`~/.mycel/launcher/<bundle-digest>/` bundle; its selected program is under
-`~/.mycel/builds/<number>/`. From the exact recorded source checkout, the
+The command is `~/.arbol/bin/mycel`, pointing into the independently verified
+`~/.arbol/tools/mycel/launcher/<bundle-digest>/` bundle; its selected program is under
+`~/.arbol/builds/mycel/<number>/`. From the exact recorded source checkout, the
 read-only development check is:
 
 ```sh
-PYTHONPATH=src python -m mycel_build verify-source 1 --source /absolute/qualified-source --registry /absolute/home/.mycel/builds
+PYTHONPATH=src python -m mycel_build verify-source 1 --source /absolute/qualified-source --registry /absolute/home/.arbol/builds/mycel
 ```
 
 It must return `matches: true`. A later source checkout correctly differs;
@@ -119,11 +119,11 @@ not an instruction to drop the old shared database.
    with a configured fictional repository named `fixture`:
 
    ```sh
-   MYCEL_CONFIG=/absolute/operator/private.toml ~/.local/bin/mycel -v 1 init
-   MYCEL_CONFIG=/absolute/operator/private.toml ~/.local/bin/mycel -v 1 ingest --repo fixture
-   MYCEL_CONFIG=/absolute/operator/private.toml ~/.local/bin/mycel -v 1 status --repo fixture
-   MYCEL_CONFIG=/absolute/operator/private.toml ~/.local/bin/mycel -v 1 refs --repo fixture
-   MYCEL_CONFIG=/absolute/operator/private.toml ~/.local/bin/mycel -v 1 info
+   MYCEL_CONFIG=/absolute/operator/private.toml ~/.arbol/bin/mycel -v 1 init
+   MYCEL_CONFIG=/absolute/operator/private.toml ~/.arbol/bin/mycel -v 1 ingest --repo fixture
+   MYCEL_CONFIG=/absolute/operator/private.toml ~/.arbol/bin/mycel -v 1 status --repo fixture
+   MYCEL_CONFIG=/absolute/operator/private.toml ~/.arbol/bin/mycel -v 1 refs --repo fixture
+   MYCEL_CONFIG=/absolute/operator/private.toml ~/.arbol/bin/mycel -v 1 info
    ```
 
    Retain each actual exit code and JSON reply. `info` must identify the expected
@@ -177,7 +177,7 @@ verification. JSON has no comments; do not add fields such as `owned: true`.
   },
   "newDatabase": "fixture-server/new-private",
   "previousCommand": "/absolute/old/bin/mycel",
-  "newCommand": "/absolute/home/.local/bin/mycel",
+  "newCommand": "/absolute/home/.arbol/bin/mycel",
   "files": [
     {"id": "old-mycel", "path": "/absolute/old/bin/mycel", "role": "runtime", "kind": "absent", "sha256": null, "ownership": null, "uncertainty": null},
     {"id": "old-grep", "path": "/absolute/old/bin/better-grep", "role": "launcher", "kind": "absent", "sha256": null, "ownership": null, "uncertainty": null}

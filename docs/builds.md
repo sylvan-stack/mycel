@@ -101,7 +101,13 @@ rerun native probes, validate installed file integrity, execute the automatic
 gate or make a Build working. Retained check evidence remains specific to the source
 identity recorded when that stage ran.
 
-The default registry is `~/.mycel/builds`. Acceptance fixtures use explicitly
+The default registry is `~/.arbol/builds/mycel`; each installed Build's
+program is in its own number folder there. Launcher bundles live in
+`~/.arbol/tools/mycel/launcher/`, the `mycel` command in `~/.arbol/bin/` and
+Mycel's private tool state in `~/.arbol/state/mycel/`. The one definition of
+these places is in `src/mycel_build/_launcher_runtime.py`; nothing is
+installed in `~/.local`, `~/Applications`, `~/Builds/registries` or
+Application Support (ARC-5.12 to ARC-5.16). Acceptance fixtures use explicitly
 private temporary registries and allocate no owner numbers. A short nonwaiting
 operating-system maintenance lock serializes durable lowercase hexadecimal
 allocation. The fsynced allocation journal reserves a number before packaging;
@@ -228,12 +234,12 @@ records the bootstrap's two-path offline probe; an unavailable or failed probe
 prevents a successful stage.
 
 `install-launcher --bundle <verified-bundle>` first validates and copies that
-complete bundle under `~/.mycel/launcher/`. It then atomically changes
-`~/.local/bin/mycel` to a verified owned bundle entry. An unrelated file or
+complete bundle under `~/.arbol/tools/mycel/launcher/`. It then atomically changes
+`~/.arbol/bin/mycel` to a verified owned bundle entry. An unrelated file or
 uncertain symlink is refused. Older installed bundles remain; neither invocation
 nor maintenance performs launcher-bundle cleanup. The internal `--home` option
 allows a separate fixture home; the examples above use private paths. Normal
-launcher execution uses the caller's home for its `~/.mycel/builds` registry.
+launcher execution uses the caller's home for its `~/.arbol/builds/mycel` registry.
 
 Installation returns one JSON result. A failure before entrypoint replacement
 keeps the previous entrypoint. A failure or interruption after a completed
@@ -375,7 +381,7 @@ qualified-release binding, a concrete inventory/report worksheet, explicit new
 private-store commands and absent-old-runtime handling. Unit finite-catalog
 proofs and separately scoped disposable PostgreSQL rehearsals retain their
 own evidence; neither performs owner replacement. The installed command is
-`~/.local/bin/mycel`; callers use `mycel grep` in place of `better-grep`.
+`~/.arbol/bin/mycel`; callers use `mycel grep` in place of `better-grep`.
 
 <!-- sources:
 mycel:@code/src/mycel_build/_replacement.py#replacement_plan

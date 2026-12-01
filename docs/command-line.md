@@ -843,7 +843,7 @@ putting it in `~/Library/LaunchAgents/local.mycel.hub-sync.plist`:
 ```sh
 hub_agent_preview=$(mktemp -t mycel-hub-sync)
 python3 scripts/render_hub_launch_agent.py \
-  --launcher "$HOME/.local/bin/mycel" \
+  --launcher "$HOME/.arbol/bin/mycel" \
   --hub "$HOME/Artifacts/mycel/README.md" > "$hub_agent_preview"
 plutil -lint "$hub_agent_preview"
 ```
@@ -880,7 +880,7 @@ qualified-release binding, a concrete inventory/report worksheet, explicit new
 private-store commands and absent-old-runtime handling. Unit finite-catalog
 proofs and separately scoped disposable PostgreSQL rehearsals retain their
 own evidence; neither performs owner replacement. The installed command is
-`~/.local/bin/mycel`; callers use `mycel grep` in place of `better-grep`.
+`~/.arbol/bin/mycel`; callers use `mycel grep` in place of `better-grep`.
 
 <!-- sources:
 mycel:@code/src/mycel_build/_replacement.py#replacement_plan

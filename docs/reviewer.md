@@ -20,7 +20,7 @@ These paths and model names are fictional:
 
 ```toml
 [drifts]
-review_command = ["/Users/example/.local/bin/mycel-review-adapter", "--config", "/Users/example/.config/reviewer/config.toml"]
+review_command = ["/Users/example/.arbol/bin/mycel-review-adapter", "--config", "/Users/example/.config/reviewer/config.toml"]
 review_provider = "example-provider"
 review_model = "example-model-2026-10-01"
 review_revision = "example-adapter-v1"
