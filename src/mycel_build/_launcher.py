@@ -17,6 +17,7 @@ import tempfile
 from ._core import (BuildError, RUNTIME_HASHES, atomic_json, digest, extract_runtime,
                     file_manifest, json_bytes, load_lock, read_json, seal_program,
                     snapshot_asset, validate_manifest)
+from ._launcher_runtime import arbol_home, command_directory, tools_directory
 
 
 _PROBE = r'''
@@ -233,9 +234,10 @@ def install_launcher(bundle: Path, *, home=None) -> dict:
     source = Path(bundle).absolute()
     record = _validate_bundle(source)
     home = (Path.home() if home is None else Path(home)).resolve()
-    launchers, entry = home / '.mycel/launcher', home / '.local/bin/mycel'
+    launchers, entry = tools_directory(home) / 'launcher', command_directory(home) / 'mycel'
     # Refuse uncertain parents/entry before creating any installation files.
-    for path in (home / '.mycel', launchers, home / '.local', home / '.local/bin'):
+    for path in (arbol_home(home), arbol_home(home) / 'tools', tools_directory(home), launchers,
+                 command_directory(home)):
         if path.is_symlink() or path.exists() and not path.is_dir():
             raise BuildError('refused', 'A launcher installation directory has uncertain ownership.')
     previous = _owned_entry(entry, launchers)
