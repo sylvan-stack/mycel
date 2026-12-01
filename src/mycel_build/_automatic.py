@@ -22,6 +22,7 @@ import tomllib
 from urllib.parse import urlsplit
 
 from ._core import BuildError, TARGETS, digest, file_manifest, json_bytes
+from ._launcher_runtime import tools_directory
 from ._process import run_group, _defer_cleanup_signals
 from ._qualification import automatic_contract
 
@@ -280,7 +281,8 @@ def _run_automatic(program: Path, target: str, frozen: dict[str, bytes], *, sour
         sandbox += "(deny file-write* (subpath " + json.dumps(str(program.resolve())) + "))"
         sandbox += "(deny file-write* (subpath " + json.dumps(str(workspace)) + "))"
         owner_home = Path.home().resolve()
-        sandbox += "(deny file-read* file-write* (subpath " + json.dumps(str(owner_home / ".mycel")) + "))"
+        for private in (owner_home / ".mycel", tools_directory(owner_home)):
+            sandbox += "(deny file-read* file-write* (subpath " + json.dumps(str(private)) + "))"
         sandbox += "(deny file-write* (subpath " + json.dumps(str(owner_home)) + "))"
         # Only the explicit configured PostgreSQL server can receive network
         # traffic. Unit checks additionally enforce their existing no-network

@@ -21,7 +21,7 @@ import time
 
 from ._core import BuildError, atomic_json, digest, file_manifest, json_bytes, validate_manifest
 from ._launcher import install_launcher, _remove_private
-from ._launcher_runtime import default_registry, payload_directory
+from ._launcher_runtime import default_registry, payload_directory, tools_directory
 from ._process import _defer_cleanup_signals, owned_process, run_group
 from ._qualification import required_packaged_cases
 
@@ -70,7 +70,7 @@ def _policy(source_root: Path) -> str:
     policy = '(version 1)(allow default)(deny network*)(deny file-write*)'
     owner = Path.home().resolve()
     denied = {source_root.resolve(), Path(sys.executable).resolve().parents[1],
-              owner / '.mycel', default_registry(owner), owner / '.local/lib/sylvan-stack/mycel',
+              owner / '.mycel', default_registry(owner), tools_directory(owner),
               owner / 'Artifacts/arbol', owner / 'repos/arbol',
               Path('/usr/bin/python3'), Path('/usr/local/bin/python3'), Path('/opt/homebrew/bin/python3')}
     for path in sorted(denied):
@@ -180,7 +180,7 @@ def _relocation(program, bundle, record, target, destination, *, source_root, ti
     (registry / '.registry.lock').write_bytes(b'')
     (folder / 'run.lock').write_bytes(b'')
     (folder / 'run.lock').chmod(0o444)
-    installed_program = payload_directory(registry, record['build'], home=home) / 'program'
+    installed_program = payload_directory(registry, record['build']) / 'program'
     installed_program.parent.mkdir(parents=True)
     shutil.copytree(program, installed_program, symlinks=True)
     manifest = file_manifest(installed_program)
