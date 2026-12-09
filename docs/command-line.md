@@ -853,8 +853,7 @@ job if present, then load the replacement in the same user's launchd
 domain. Restore the prior launchd configuration if loading fails. The
 replacement runs the same sync action on load, every 900 seconds and
 when the Hub source changes. It refreshes the copies while on and compiles
-the Cue Card catalog in either mode. Forester's separate Cue Cards switch
-controls delivery.
+the Cue Card catalog in either mode.
 
 <!-- sources:
 mycel:@code/src/mycel/_hub.py#handle_hub
